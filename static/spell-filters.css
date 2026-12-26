@@ -1,0 +1,245 @@
+/* Spell catalogue: compact, responsive controls and readable result rows. */
+.spell-catalog {
+  margin: 1.4rem 0 2rem;
+}
+.spell-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.8rem;
+  align-items: end;
+  margin: 1.25rem 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--light) 88%, var(--lightgray));
+}
+.spell-filter-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  min-width: 0;
+  color: var(--darkgray);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.spell-filter-grid input,
+.spell-filter-grid select,
+.spell-filter-grid button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.58rem 0.7rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 0.55rem;
+  background: var(--light);
+  color: var(--dark);
+  font: inherit;
+  font-weight: 400;
+}
+.spell-filter-grid input:focus,
+.spell-filter-grid select:focus,
+.spell-filter-grid button:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+.spell-filter-grid button {
+  cursor: pointer;
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: var(--light);
+  font-weight: 600;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+.spell-filter-grid button:hover {
+  filter: brightness(1.08);
+}
+.spell-filter-grid button:active {
+  transform: translateY(1px);
+}
+[data-spell-count] {
+  margin: 0.8rem 0;
+  color: var(--darkgray);
+  font-size: 0.9rem;
+}
+[data-spell-list] {
+  padding-left: 1.4rem;
+}
+[data-spell-list] li {
+  margin: 0;
+  padding: 0.62rem 0.25rem;
+  border-bottom: 1px solid var(--lightgray);
+  line-height: 1.55;
+}
+[data-spell-list] li::marker {
+  color: var(--tertiary);
+}
+[data-spell-list] li a {
+  font-weight: 650;
+}
+[data-spell-list] li span {
+  display: inline-block;
+  margin-left: 0.35rem;
+  color: var(--darkgray);
+  font-size: 0.86em;
+}
+[data-spell-list] li[hidden],
+[data-spell-empty][hidden] {
+  display: none;
+}
+[data-spell-empty] {
+  padding: 1rem;
+  border: 1px dashed var(--lightgray);
+  border-radius: 0.6rem;
+  color: var(--darkgray);
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .spell-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.8rem;
+  }
+  [data-spell-list] {
+    padding-left: 1.15rem;
+  }
+  [data-spell-list] li {
+    padding: 0.7rem 0.15rem;
+  }
+  [data-spell-list] li span {
+    display: block;
+    margin: 0.15rem 0 0;
+  }
+}
+/* The custom filtered list replaces Quartz's default duplicate folder listing. */
+body[data-slug="рулбук/заклинания/index"] .page-listing {
+  display: none;
+}
+
+/* Each component is independent. A selection requires all checked components. */
+.spell-filter-grid .spell-components {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.25rem;
+  margin: 0;
+  min-width: 0;
+  padding: .65rem .8rem;
+  border: 1px solid var(--lightgray);
+  border-radius: .55rem;
+}
+.spell-components legend { color: var(--darkgray); font-size: .86rem; font-weight: 600; padding: 0 .4rem; }
+.spell-filter-grid .spell-components label { flex-direction: row; align-items: center; font-weight: 400; cursor: pointer; }
+.spell-filter-grid .spell-components input { width: 1.05rem; min-height: 1.05rem; margin: 0; accent-color: var(--secondary); }
+.spell-filter-grid select:disabled { opacity: .6; cursor: not-allowed; }
+.spell-catalog [hidden] { display: none !important; }
+[data-spell-list] { list-style: none; padding: 0; }
+[data-spell-list] li { display: flex; flex-direction: column; gap: .15rem; padding: .75rem .85rem; border: 1px solid var(--lightgray); border-radius: .55rem; margin: .4rem 0; }
+[data-spell-list] li:hover { border-color: var(--secondary); }
+[data-spell-list] li span { margin: 0; }
+
+.spell-mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin: .25rem 0 .4rem;
+  padding: .3rem;
+  border: 1px solid var(--lightgray);
+  border-radius: .7rem;
+  background: color-mix(in srgb, var(--light) 88%, var(--lightgray));
+}
+.spell-mode-switch button {
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 640;
+  color: var(--darkgray);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  padding: .6rem .9rem;
+  cursor: pointer;
+}
+.spell-mode-switch button:hover { border-color: var(--lightgray); color: var(--dark); }
+.spell-mode-switch button[aria-pressed="true"] { background: var(--secondary); color: var(--light); }
+.spell-mode-switch button:focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .spell-mode-switch { display: flex; width: auto; }
+  .spell-mode-switch button { flex: 1 1 40%; padding: .6rem .5rem; }
+}
+
+/* Checkboxes: the theme and input rules above must not hide the checked state. */
+.spell-catalog .spell-filter-grid input[type="checkbox"] {
+  appearance: auto;
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  transform: none;
+  accent-color: var(--secondary);
+  cursor: pointer;
+}
+.spell-catalog .spell-filter-grid input[type="checkbox"]::after { content: none; }
+
+/* Drop-down filters with several selectable values. */
+.spell-multi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .38rem;
+  min-width: 0;
+  font-size: .86rem;
+}
+.spell-multi-title { color: var(--darkgray); font-weight: 600; }
+#quartz-body main.center article .spell-multi details, .spell-catalog .spell-multi details { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.spell-catalog .spell-multi summary { margin: 0; }
+.spell-catalog .spell-filter-grid { align-items: start; }
+.spell-catalog .spell-filter-grid > button { align-self: end; }
+.spell-multi summary {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: .58rem 1.8rem .58rem .7rem;
+  border: 1px solid var(--lightgray);
+  border-radius: .55rem;
+  background: var(--light);
+  color: var(--dark);
+  list-style: none;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.spell-multi summary::-webkit-details-marker { display: none; }
+.spell-multi summary::after { content: "▾"; position: absolute; right: .7rem; }
+.spell-multi.is-active summary { border-color: var(--secondary); box-shadow: inset 0 0 0 1px var(--secondary); }
+.spell-multi.is-disabled summary { opacity: .6; cursor: not-allowed; }
+.spell-multi summary:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+.spell-multi-options {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  max-height: 17rem;
+  overflow-y: auto;
+  margin-top: .25rem;
+  padding: .3rem;
+  border: 1px solid var(--secondary);
+  border-radius: .55rem;
+  background: var(--light);
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+.spell-filter-grid .spell-multi-options label {
+  flex-direction: row;
+  align-items: center;
+  gap: .55rem;
+  padding: .4rem .45rem;
+  border-radius: .35rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+.spell-filter-grid .spell-multi-options label:hover { background: var(--lightgray); }
+
+/* Filters hidden in the current catalog mode must stay hidden. */
+.spell-catalog .spell-filter-grid [hidden] { display: none; }

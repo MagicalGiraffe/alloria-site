@@ -1,0 +1,100 @@
+/* Bestiary catalogue: responsive filters and readable results. */
+.bestiary-catalog {
+  margin: 1.4rem 0 2rem;
+}
+.bestiary-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.8rem;
+  align-items: end;
+  margin: 1.25rem 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--light) 88%, var(--lightgray));
+}
+.bestiary-filter-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  min-width: 0;
+  color: var(--darkgray);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.bestiary-filter-grid input,
+.bestiary-filter-grid select,
+.bestiary-filter-grid button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.58rem 0.7rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 0.55rem;
+  background: var(--light);
+  color: var(--dark);
+  font: inherit;
+  font-weight: 400;
+}
+.bestiary-filter-grid input:focus,
+.bestiary-filter-grid select:focus,
+.bestiary-filter-grid button:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+.bestiary-filter-grid button {
+  cursor: pointer;
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: var(--light);
+  font-weight: 600;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+.bestiary-filter-grid button:hover { filter: brightness(1.08); }
+.bestiary-filter-grid button:active { transform: translateY(1px); }
+[data-creature-count] {
+  margin: 0.8rem 0;
+  color: var(--darkgray);
+  font-size: 0.9rem;
+}
+[data-creature-list] {
+  padding-left: 1.4rem;
+}
+[data-creature-list] li {
+  margin: 0;
+  padding: 0.62rem 0.25rem;
+  border-bottom: 1px solid var(--lightgray);
+  line-height: 1.55;
+}
+[data-creature-list] li::marker { color: var(--tertiary); }
+[data-creature-list] li a { font-weight: 650; }
+[data-creature-list] li span {
+  display: inline-block;
+  margin-left: 0.35rem;
+  color: var(--darkgray);
+  font-size: 0.86em;
+}
+[data-creature-list] li[hidden],
+[data-creature-empty][hidden] { display: none; }
+[data-creature-empty] {
+  padding: 1rem;
+  border: 1px dashed var(--lightgray);
+  border-radius: 0.6rem;
+  color: var(--darkgray);
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .bestiary-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.8rem;
+  }
+  [data-creature-list] { padding-left: 1.15rem; }
+  [data-creature-list] li { padding: 0.7rem 0.15rem; }
+  [data-creature-list] li span {
+    display: block;
+    margin: 0.15rem 0 0;
+  }
+}
+body[data-slug="рулбук/bestiary"] .page-listing { display: none; }

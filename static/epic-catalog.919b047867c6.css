@@ -1,0 +1,9 @@
+.epic-mode-catalog [hidden] { display: none !important; }
+.epic-mode-switch { display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .3rem; margin: .5rem 0 1.15rem; border: 1px solid var(--lightgray); border-radius: .65rem; }
+.epic-mode-switch button { background: transparent; color: var(--darkgray); border: 1px solid transparent; border-radius: .4rem; cursor: pointer; font: inherit; padding: .55rem .85rem; }
+.epic-mode-switch button[aria-pressed="true"] { background: var(--secondary); color: var(--light); border-color: var(--secondary); font-weight: 600; }
+.epic-mode-switch button:focus-visible { outline: 2px solid var(--tertiary); outline-offset: 3px; }
+.epic-mode-catalog .epic-article-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 15rem),1fr)); gap: .65rem; }
+.epic-mode-catalog .epic-article-list li { border: 1px solid var(--lightgray); border-radius: .55rem; padding: .85rem 1rem; margin: 0; }
+.epic-article-list a { display: block; font-weight: 600; }
+.epic-class-subtitle { display: block; color: var(--gray); font-size: .85rem; margin-top: .2rem; }

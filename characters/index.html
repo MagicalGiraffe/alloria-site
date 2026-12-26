@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Листы персонажей — Alloria</title>
+<meta name="description" content="Локальный интерактивный лист персонажа D&D">
+<link rel="stylesheet" href="../static/character-sheet.1b0cebd49627.css">
+<script src="../static/character-model.b38111ad5acc.js" defer></script>
+<script src="../static/character-sheet.6b01fffa10eb.js" defer></script>
+</head>
+<body data-spell-catalog="../static/character-spells.4529f93fadcb.json">
+<header class="site-header no-print">
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>ALLORIA</span></a>
+  <nav aria-label="Разделы сайта"><a href="../index.html">Главная</a><a href="../%D1%8D%D0%BD%D1%86%D0%B8%D0%BA%D0%BB%D0%BE%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F-%D0%BC%D0%B8%D1%80%D0%B0.html">Энциклопедия</a><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/index.html">Справочники</a><a href="./" aria-current="page">Листы персонажей</a></nav>
+  <button id="theme" type="button" class="quiet" title="Переключить тему">Светлая тема</button>
+</header>
+<main id="app">
+  <div class="loading" role="status">Загрузка локальных листов…</div>
+  <noscript>Для редактирования листа включите JavaScript. Никакие данные не отправляются на сервер.</noscript>
+</main>
+<dialog id="modal"><div id="modal-body"></div></dialog>
+<dialog id="spell-detail"><div class="modal-head"><h2></h2><button type="button" data-detail-close>Закрыть ×</button></div><div class="spell-detail-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="import-file" type="file" accept=".json,application/json" hidden>
+<input id="portrait-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+</body>
+</html>

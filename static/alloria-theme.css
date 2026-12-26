@@ -1,0 +1,113 @@
+/* Alloria • original atlas-inspired design. Quartz handles article rendering and search. */
+:root {
+  --atlas-border: color-mix(in srgb,var(--dark) 14%,transparent);
+  --atlas-panel: color-mix(in srgb,var(--light) 94%,var(--dark));
+  --atlas-accent: var(--tertiary);
+  --atlas-glow: color-mix(in srgb,var(--secondary) 13%,transparent);
+}
+body { background:var(--light); }
+#quartz-root.page { max-width: 1600px; }
+#quartz-body .left.sidebar { gap: .75rem; }
+#quartz-body .left.sidebar .page-title {
+  font-size: 2rem; line-height: 1.1; font-weight: 700; letter-spacing: -.025em;
+  border-bottom: 1px solid var(--atlas-border); padding-bottom: .9rem; margin-bottom: .2rem;
+}
+#quartz-body .left.sidebar .explorer { display:none !important; }
+.alloria-navigation { min-width:0; width:100%; overflow:auto; scrollbar-width:thin; }
+.alloria-menu > summary { display:none; }
+.alloria-nav-body { display:flex; flex-direction:column; gap:2px; padding: 4px 2px 20px; }
+.alloria-nav-body a, .alloria-subnav summary {
+  display:block; font-size:.875rem; line-height:1.35; padding:8px 11px; color:var(--darkgray);
+  text-decoration:none; border-radius:6px; background:none; font-weight:500;
+}
+.alloria-nav-body a:hover, .alloria-subnav summary:hover { background:var(--atlas-glow); color:var(--dark); }
+.alloria-nav-body a.is-current { color:var(--secondary); background:var(--atlas-glow); font-weight:700; box-shadow:inset 3px 0 var(--atlas-accent); }
+.alloria-nav-heading { font-size:.72rem; color:var(--gray); font-weight:800; letter-spacing:.075em; text-transform:uppercase; margin:17px 0 4px; padding-left:11px; }
+.alloria-nav-heading a { padding:0; font-size:inherit; color:inherit; font-weight:inherit; }
+.alloria-subnav summary { cursor:pointer; display:flex; align-items:center; justify-content:space-between; }
+.alloria-subnav summary::after { content:"+"; color:var(--secondary); font-size:1.1rem; }
+.alloria-subnav[open] summary::after { content:"−"; }
+.alloria-subnav > div { margin-left:12px; padding-left:7px; border-left:1px solid var(--atlas-border); }
+.alloria-subnav a { font-size:.78rem; padding:6px 9px; }
+#quartz-body main.center { min-width:0; }
+#quartz-body main.center article { line-height:1.72; font-size:1rem; overflow-wrap:anywhere; }
+#quartz-body main.center article p { max-width:82ch; }
+#quartz-body main.center h1.article-title { font-size:clamp(2rem,4vw,3.35rem); line-height:1.1; letter-spacing:-.025em; color:var(--dark); margin-bottom:1.2rem; }
+#quartz-body main.center article h2 { font-size:clamp(1.45rem,2.4vw,2rem); margin-top:2rem; border-bottom:1px solid var(--atlas-border); padding-bottom:.4rem; }
+#quartz-body main.center article h3 { font-size:1.35rem; }
+#quartz-body main.center article table { max-width:100%; }
+#quartz-body main.center article details { border:1px solid var(--atlas-border); border-radius:8px; padding:.75rem; margin:.8rem 0; }
+#quartz-body main.center article summary { cursor:pointer; font-weight:700; }
+#quartz-body a:focus-visible, #quartz-body button:focus-visible, #quartz-body summary:focus-visible,
+#quartz-body input:focus-visible, #quartz-body select:focus-visible { outline:2px solid var(--secondary); outline-offset:3px; }
+.alloria-hero {
+  isolation:isolate; display:flex; align-items:flex-end; overflow:hidden; min-height:285px;
+  position:relative; border:1px solid #485b4c; border-radius:14px; margin: 0 0 2.2rem;
+  color:#fff6e2; background:#162b27;
+  background-image:linear-gradient(90deg,rgba(10,25,24,.94) 4%,rgba(16,35,31,.70) 44%,rgba(22,39,33,.12) 100%), url("./alloria-hero.webp");
+  background-position:center; background-size:cover;
+}
+.alloria-hero-inner { padding:clamp(22px,5vw,46px); max-width:600px; }
+.alloria-hero .alloria-eyebrow { color:#e7c58d; font-size:.72rem; font-weight:800; letter-spacing:.22em; margin:0 0 14px; }
+#quartz-body article .alloria-hero h1 { color:#fff6e2; font-size:clamp(2.4rem,5.1vw,4.1rem); line-height:.97; margin:0 0 17px; font-weight:700; }
+.alloria-hero p { color:#f0ece1; line-height:1.55; margin:0; max-width:49ch; font-size:.96rem; }
+body[data-alloria-page="catalog home"] .page-header { display:none; }
+body[data-alloria-page^="catalog"] main article .markdown-preview-view > ul,
+body[data-alloria-page^="catalog"] main article .markdown-preview-view > .el-ul > ul {
+  padding:0; margin:1.05rem 0 1.9rem; display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%, 206px),1fr)); gap:12px; list-style:none;
+}
+body[data-alloria-page^="catalog"] main article .markdown-preview-view > ul > li,
+body[data-alloria-page^="catalog"] main article .markdown-preview-view > .el-ul > ul > li {
+  list-style:none; position:relative; display:block; padding:15px 16px; margin:0; min-height:68px;
+  background:linear-gradient(145deg,var(--atlas-panel),var(--light)); border:1px solid var(--atlas-border);
+  border-radius:10px; font-size:.86rem; line-height:1.55; transition:background .16s ease, border-color .16s ease;
+}
+body[data-alloria-page^="catalog"] main article li[hidden] { display:none !important; }
+body[data-alloria-page^="catalog"] main article .markdown-preview-view > ul > li:hover,
+body[data-alloria-page^="catalog"] main article .markdown-preview-view > .el-ul > ul > li:hover {
+  border-color:var(--secondary); background:var(--atlas-panel);
+}
+body[data-alloria-page^="catalog"] main article .markdown-preview-view > ul > li a,
+body[data-alloria-page^="catalog"] main article .markdown-preview-view > .el-ul > ul > li a {
+  display:block; font-weight:750; font-size:1.03rem; line-height:1.35; color:var(--secondary); background:none; padding:0 0 5px;
+}
+body[data-alloria-page^="catalog"] main article .markdown-preview-view > ul > li a::after,
+body[data-alloria-page^="catalog"] main article .markdown-preview-view > .el-ul > ul > li a::after { content:""; position:absolute; inset:0; }
+.alloria-toolbar { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; background:var(--atlas-panel); border:1px solid var(--atlas-border); border-radius:9px; padding:12px; }
+.alloria-toolbar label { display:grid; gap:5px; font-size:.76rem; font-weight:700; flex:1 1 180px; }
+.alloria-toolbar input, .alloria-toolbar select { font:inherit; width:100%; box-sizing:border-box; color:var(--dark); background:var(--light); border:1px solid var(--atlas-border); border-radius:6px; padding:8px; }
+.alloria-toolbar .alloria-count { font-size:.77rem; margin:0 0 4px; color:var(--darkgray); }
+.spell-catalog { --spell-border:var(--atlas-border); }
+.spell-catalog [data-spell-list] { padding-left:0; }
+.spell-catalog [data-spell-entry] { border-radius:9px; }
+@media (min-width:801px) {
+  #quartz-body .left.sidebar { padding-right:16px; border-right:1px solid var(--atlas-border); }
+  #quartz-body main.center { padding-left:clamp(0px,2vw,24px); }
+  body[data-alloria-page^="catalog"] #quartz-body .right.sidebar { opacity:.85; }
+}
+@media (max-width:800px) {
+  #quartz-body .left.sidebar { width:100%; flex-wrap:wrap; height:auto; overflow:visible; }
+  .alloria-navigation { flex:1 0 100%; width:100%; }
+  .alloria-menu > summary { display:block; padding:9px 13px; font-weight:700; font-size:.9rem; border:1px solid var(--atlas-border); border-radius:7px; cursor:pointer; }
+  .alloria-menu > .alloria-nav-body { max-height:60vh; overflow:auto; }
+  .alloria-hero { min-height:220px; }
+  #quartz-body main.center { padding:0; }
+}
+@media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } .alloria-navigation a { transition:none; } }
+/* Broader canvas for dashboards and catalogues, narrower reading canvas for articles. */
+#quartz-body main.center { box-sizing:border-box; }
+@media (min-width:801px) {
+  body[data-alloria-page^="catalog"] .page>#quartz-body {
+    grid-template:"grid-sidebar-left grid-header" "grid-sidebar-left grid-center" "grid-sidebar-left grid-footer"/260px minmax(0,1fr);
+    gap:0 24px;
+  }
+  body[data-alloria-page^="catalog"] #quartz-body .right.sidebar { display:none; }
+  body[data-alloria-page^="catalog"] #quartz-body .left.sidebar { padding-top:2rem; }
+  body[data-alloria-page^="catalog"] #quartz-body .page-header { margin-top:2rem; }
+  body[data-alloria-page^="catalog"] #quartz-body main.center { padding:0 24px 0 0; }
+  body[data-alloria-page="catalog home"] #quartz-body main.center { padding-top:2rem; }
+}
+
+/* Browser-local author materials, never part of the public catalogue dataset. */
+.workshop-personal-catalog{border:1px solid var(--lightgray);padding:1rem;border-radius:6px;margin:1.5rem 0}.workshop-personal-catalog h2{margin-top:0}.workshop-personal-catalog p{font-size:.9em}.workshop-personal-catalog a{overflow-wrap:anywhere}
