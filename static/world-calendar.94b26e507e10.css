@@ -1,0 +1,58 @@
+/* Moving focus between a date and its details must settle immediately, especially on touch WebKit. */
+html:has(.world-calendar-root) {scroll-behavior:auto}
+.world-calendar-root {
+  --wc-line:var(--lightgray,#d6d9cd); --wc-fg:var(--dark,#20271f);
+  --wc-muted:var(--darkgray,#43493e); --wc-accent:var(--secondary,#355d4b);
+  --wc-bg:var(--light,#f7f3e9); --wc-selected:var(--highlight,#dfe8de);
+  color:var(--wc-fg); max-inline-size:100%; min-inline-size:0; margin-block:1.25rem 2rem;
+  overflow-wrap:anywhere; font-variant-numeric:tabular-nums;
+}
+.world-calendar-root *, .world-calendar-root *::after {box-sizing:border-box}
+.world-calendar-root [hidden] {display:none!important}
+.world-calendar-root button,.world-calendar-root input,.world-calendar-root select {
+  max-inline-size:100%; min-inline-size:0; min-block-size:44px;
+  padding:.42rem .65rem; border:1px solid var(--wc-line); border-radius:.45rem;
+  background:var(--wc-bg); color:var(--wc-fg); font:inherit; line-height:1.2;
+}
+.world-calendar-root button,.world-calendar-root summary,.world-calendar-root select {cursor:pointer}
+.world-calendar-root :is(button,input,select,summary):focus-visible,.world-calendar-root :is(h2,h3):focus-visible {
+  outline:2px solid var(--wc-accent); outline-offset:2px;
+}
+.world-calendar-root button[aria-pressed=true] {border-color:var(--wc-accent);background:var(--wc-selected);box-shadow:inset 0 0 0 1px var(--wc-accent)}
+.world-calendar-root button:disabled {opacity:.45;cursor:default}
+.wc-controls,.wc-fields,.wc-switch,.wc-nav {display:flex;align-items:end;gap:.45rem;flex-wrap:wrap}
+.wc-controls {justify-content:space-between;align-items:end}
+.wc-fields {flex:1}
+.wc-field {display:grid;gap:.18rem}
+.wc-field span,.wc-weekday,.wc-small,.wc-note,.wc-season small {font-size:.85em;color:var(--wc-muted)}
+.wc-field input {width:6.25rem}
+.wc-nav {margin:1rem 0 .75rem;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.wc-nav button {width:44px;flex-shrink:0;font-size:1.45rem}
+.wc-nav h2 {text-align:center;line-height:1.2;margin:0;font-size:clamp(1.05rem,3vw,1.55rem)}
+.wc-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(2px,.5vw,6px)}
+.wc-weekday {text-align:center;font-weight:600;padding-block:.3rem;text-decoration:none}
+.world-calendar-root .wc-day {position:relative;padding:.22rem 0 .4rem;line-height:1;text-align:center;min-block-size:44px}
+.wc-marked {font-weight:750!important}
+.wc-marked::after {content:"";position:absolute;bottom:.22rem;left:50%;transform:translateX(-50%);border-radius:50%;background:var(--wc-accent);width:5px;height:5px}
+.wc-birthday::after {border-radius:0;transform:translateX(-50%) rotate(45deg)}
+.world-calendar-root .wc-extra {display:block;width:100%;color:var(--wc-accent);text-align:left;margin:.4rem 0;padding-inline:.7rem;font-style:italic}
+.wc-details h3,.wc-season h3 {margin:.8rem 0 .3rem}
+.wc-details p,.wc-season p,.wc-event p {margin:.35rem 0 .65rem}
+.wc-event,.wc-reference,.wc-agenda {border-bottom:1px solid var(--wc-line)}
+.wc-reference,.wc-agenda {margin-top:.45rem}
+.world-calendar-root summary {min-height:44px;padding:.65rem .15rem;line-height:1.4}
+.wc-event p {color:var(--wc-muted);padding-inline-start:1rem}
+.wc-note {margin:.8rem 0}
+.wc-seasons {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.65rem}
+.wc-season {border:1px solid var(--wc-line);border-radius:.7rem;padding:.65rem}
+.wc-season h3 {margin-top:0}
+.wc-season button {display:flex;width:100%;align-items:center;justify-content:space-between;gap:.35rem;text-align:left;margin-top:.25rem}
+@media (max-width: 520px) {
+  .wc-fields {flex-wrap:wrap;flex:1 1 100%}
+  .wc-fields .wc-field {flex:1 1 4.2rem}
+  .wc-fields .wc-field:last-child {flex-grow:1.7}
+  .wc-field input,.wc-field select {width:100%}
+  .wc-switch {margin-block-start:.2rem}
+  .world-calendar-root .wc-nav h2 {font-size:1.08rem}
+}
+@media (prefers-reduced-motion:reduce) {.world-calendar-root * {scroll-behavior:auto!important}}

@@ -1,0 +1,25 @@
+/* On wide screens all native controls retain their original layout. */
+.mobile-filter-bar,.mobile-filter-chips {display:none!important}
+@media (max-width:800px) {
+  #quartz-body article [data-mobile-filter-ready] {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.45rem;padding:.65rem;min-width:0;max-width:100%;box-sizing:border-box}
+  #quartz-body article [data-mobile-filter-ready] > :is(label,div,fieldset,button,p) {min-width:0;max-width:100%;box-sizing:border-box;grid-column:1/-1;grid-row:auto}
+  #quartz-body article [data-mobile-filter-ready] [data-mobile-filter-native-reset],
+  #quartz-body article [data-mobile-filter-ready][data-mobile-filter-open=false] > [data-mobile-filter-extra],
+  #quartz-body article [data-mobile-filter-ready] [hidden] {display:none!important}
+  #quartz-body article [data-mobile-filter-ready] > .mobile-filter-bar,
+  #quartz-body article [data-mobile-filter-ready] > .mobile-filter-chips:not([hidden]) {display:flex!important;align-items:center;gap:.3rem;flex-wrap:wrap}
+  #quartz-body article [data-mobile-filter-ready] :is(button,input[type=search],select,summary) {min-height:44px;min-width:0;max-width:100%;box-sizing:border-box}
+  #quartz-body article [data-mobile-filter-ready] :is(input[type=search],select) {width:100%;font-size:max(16px,1rem)}
+  #quartz-body article [data-mobile-filter-ready] :is(.mobile-filter-bar,.mobile-filter-chips)>button {
+    width:auto;min-width:44px;margin:0;padding:.3rem .6rem;border:1px solid var(--lightgray);border-radius:.5rem;
+    color:var(--dark);background:var(--light);font:inherit;font-size:.88rem;line-height:1.2;overflow-wrap:anywhere;cursor:pointer
+  }
+  #quartz-body article [data-mobile-filter-ready] button.mobile-filter-toggle {font-weight:650;border-color:var(--secondary)}
+  .mobile-filter-toggle::after {content:"▾";margin-inline-start:.35em}
+  .mobile-filter-toggle[aria-expanded=true]::after {content:"▴"}
+  #quartz-body article [data-mobile-filter-ready] button.mobile-filter-chip {background:var(--highlight);border-radius:1rem}
+  .mobile-filter-chip span {margin-inline-start:.4em;font-size:1.05rem}
+  #quartz-body article [data-mobile-filter-ready] :is(.spell-multi-options label, .spell-components label, [data-secondary-control]) {min-height:44px;box-sizing:border-box}
+  #quartz-body article [data-mobile-filter-ready] .spell-multi-options {position:static;max-width:100%;max-height:min(45vh,20rem);box-sizing:border-box}
+  #quartz-body article [data-mobile-filter-ready] button:focus-visible {outline:2px solid var(--secondary);outline-offset:2px}
+}

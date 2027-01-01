@@ -52,8 +52,20 @@
     const list = catalog.querySelector("[data-spell-list]");
     if (!list) return;
     catalog.dataset.spellReady = "true";
+    // Build-time data dictionary; old pages and individual standalone fixtures
+    // still provide full profiles in the original per-card attribute.
+    const pool = parseJSON(catalog.ownerDocument?.getElementById?.("alloria-spell-profiles")?.textContent, null);
+    function profilesFor(el) {
+      if (!pool || el.dataset.spellProfileId == null) return parseJSON(el.dataset.spellProfiles, []);
+      const [keys, values, rows] = pool;
+      return rows[Number(el.dataset.spellProfileId)].map(pairs => {
+        const profile = Object.create(null);
+        for (let i=0; i<pairs.length; i+=2) profile[keys[pairs[i]]] = values[pairs[i+1]];
+        return profile;
+      });
+    }
     const entries = Array.from(list.querySelectorAll("[data-spell-entry]")).map(el => ({
-      el, profiles: parseJSON(el.dataset.spellProfiles, []), name: el.dataset.spellName || el.textContent
+      el, profiles: profilesFor(el), name: el.dataset.spellName || el.textContent, searchText: normalize(el.textContent)
     }));
     const allProfiles = entries.flatMap(row => row.profiles);
     const registry = parseJSON(catalog.dataset.spellSubclasses, {});
@@ -66,6 +78,9 @@
     const empty = catalog.querySelector("[data-spell-empty]");
     const switches = Array.from(catalog.querySelectorAll("[data-spell-mode]"));
     let mode = "ordinary";
+    const pathname = window.location.pathname;
+    const stateKey = "alloriaSpellFilters";
+    const compact = window.AlloriaCompactCatalog?.mount(catalog,"spells",entries);
     // Each <select> from the page becomes a drop-down list of checkboxes.
     const groups = new Map();
     function buildGroup(select) {
@@ -179,10 +194,11 @@
       for (const row of entries) {
         if (row.profiles.some(p=>inMode(p,mode))) total++;
         row.matched = row.profiles.filter(p => matchesProfile(p,chosen,components,mode));
-        const matched = (!query || normalize(row.name).includes(query) || normalize(row.el.textContent).includes(query)) && row.matched.length > 0;
+        const matched = (!query || normalize(row.name).includes(query) || row.searchText.includes(query)) && row.matched.length > 0;
         row.el.hidden = !matched;
-        if (matched) visible++;
+        if (matched) { visible++; compact?.renderSpell(row.el,row.matched); }
       }
+      compact?.finish();
       if (count) count.textContent = "Показано " + visible + " из " + total;
       if (empty) empty.hidden = visible > 0;
       const field = sort?.value || "name";
@@ -215,11 +231,65 @@
       switches.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.spellMode===mode)));
       resetControls();populate();update();
     }
-    switches.forEach(btn=>btn.addEventListener("click",()=>changeMode(btn.dataset.spellMode)));
+    function save() {
+      if (!catalog.isConnected || window.location.pathname !== pathname) return;
+      try {
+        const state = history.state;
+        history.replaceState({
+          ...(state && typeof state === "object" ? state : {}),
+          [stateKey]: {
+            pathname, mode, search: search?.value || "", sort: sort?.value || "name",
+            chosen: Object.fromEntries(Array.from(groups).map(([field, group]) => [field, group.values()])),
+            components: checks.filter(c => c.checked && !c.disabled).map(c => c.dataset.spellComponent)
+          }
+        }, "");
+      } catch { /* filtering remains usable without the browser history API */ }
+    }
+    function restore() {
+      if (!catalog.isConnected || window.location.pathname !== pathname) return;
+      const state = history.state?.[stateKey];
+      if (state?.pathname !== pathname) { update(); return; }
+      // Mode and class choices determine which subclass options can exist.
+      changeMode(state.mode === "epic" ? "epic" : "ordinary");
+      function restoreGroup(field, group) {
+        const chosen = Array.isArray(state.chosen?.[field]) ? state.chosen[field] : [];
+        group.options.querySelectorAll("input").forEach(i => { i.checked = chosen.includes(i.value); });
+        group.refreshSummary();
+      }
+      for (const [field, group] of groups) if (field !== "subclass") restoreGroup(field, group);
+      refreshSubclasses();
+      const subclass = groups.get("subclass");
+      if (subclass) restoreGroup("subclass", subclass);
+      checks.forEach(c => { c.checked = !c.disabled && Array.isArray(state.components) && state.components.includes(c.dataset.spellComponent); });
+      if (search) search.value = typeof state.search === "string" ? state.search : "";
+      if (sort) sort.value = Array.from(sort.options).some(option => option.value === state.sort) ? state.sort : "name";
+      update();
+    }
+    const changed = () => { update(); save(); };
+    function onReturn() {
+      setTimeout(() => { if (catalog.isConnected) restore(); }, 0);
+    }
+    window.addEventListener("pageshow", onReturn);
+    window.addEventListener("popstate", onReturn);
+    function navigation() {
+      if (catalog.isConnected) onReturn();
+      else {
+        window.removeEventListener("pageshow", onReturn);
+        window.removeEventListener("popstate", onReturn);
+        document.removeEventListener("nav", navigation);
+        document.removeEventListener("click", closeOutside);
+      }
+    }
+    document.addEventListener("nav", navigation);
+    switches.forEach(btn=>btn.addEventListener("click",()=>{
+      if (btn.dataset.spellMode === mode) return;
+      changeMode(btn.dataset.spellMode);
+      save();
+    }));
     groups.forEach((group, field) => group.options.addEventListener("change", () => {
       group.refreshSummary();
       if (field === "class") refreshSubclasses();
-      update();
+      changed();
     }));
     catalog.addEventListener("keydown", event => {
       if (event.key !== "Escape") return;
@@ -229,17 +299,22 @@
         group.summary.focus();
       });
     });
-    document.addEventListener("click", event => {
+    function closeOutside(event) {
       groups.forEach(group => { if (!group.box.contains(event.target)) group.details.open = false; });
-    });
-    checks.forEach(c => c.addEventListener("change", update));
-    search?.addEventListener("input", update);
-    sort?.addEventListener("change", update);
-    reset?.addEventListener("click", () => {resetControls();refreshSubclasses();update();});
+    }
+    document.addEventListener("click", closeOutside);
+    checks.forEach(c => c.addEventListener("change", changed));
+    search?.addEventListener("input", changed);
+    sort?.addEventListener("change", changed);
+    reset?.addEventListener("click", () => {resetControls();refreshSubclasses();changed();});
     changeMode("ordinary");
+    restore();
+    onReturn();
   }
   if (typeof module !== "undefined" && module.exports) module.exports = { matchesProfile, normalize, optionLabel, inMode, epicClasses, epicLevels, ordinaryLevels };
   if (typeof document === "undefined") return;
+  if (window.__alloriaSpellFiltersInstalled) return;
+  window.__alloriaSpellFiltersInstalled = true;
   const init = () => document.querySelectorAll("[data-spell-catalog]").forEach(initCatalog);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
   else init();

@@ -7,3 +7,38 @@
 .epic-mode-catalog .epic-article-list li { border: 1px solid var(--lightgray); border-radius: .55rem; padding: .85rem 1rem; margin: 0; }
 .epic-article-list a { display: block; font-weight: 600; }
 .epic-class-subtitle { display: block; color: var(--gray); font-size: .85rem; margin-top: .2rem; }
+
+/* Search/edition controls are shared only by the feat catalogue, not classes. */
+.feat-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 12rem),1fr));
+  align-items: end;
+  gap: .75rem;
+  margin: .6rem 0 1rem;
+}
+.feat-filter-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  font-size: .9rem;
+  color: var(--darkgray);
+}
+.feat-filter-grid input,
+.feat-filter-grid select,
+.feat-filter-grid button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .55rem .65rem;
+  background: var(--light);
+  color: var(--dark);
+  border: 1px solid var(--lightgray);
+  border-radius: .55rem;
+  font: inherit;
+}
+.feat-filter-grid button { cursor: pointer; border-color: var(--secondary); color: var(--secondary); }
+.feat-filter-grid :is(button,input,select):focus-visible {
+  outline: 2px solid var(--tertiary); outline-offset: 2px;
+}
+[data-feat-count] { font-size: .9rem; color: var(--darkgray); }

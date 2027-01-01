@@ -1,0 +1,256 @@
+/* Alloria atlas navigation shell. Loaded after the original theme, only on styled pages. */
+#quartz-root.page > #quartz-body[data-alloria-shell] {
+  grid-template: "shell shell" auto "grid-center grid-sidebar-right" auto "grid-footer grid-footer" auto /
+     minmax(0,1fr) minmax(230px,290px);
+  width:100%; margin:0; align-items:start; column-gap:clamp(16px,2.4vw,36px); row-gap:12px;
+  padding:0 clamp(16px,3vw,40px); box-sizing:border-box;
+}
+body[data-alloria-page^="catalog"] #quartz-root.page > #quartz-body[data-alloria-shell] {
+  grid-template: "shell" auto "grid-center" auto "grid-footer" auto / minmax(0,1fr);
+}
+@media (max-width:1199.98px) {
+  #quartz-root.page > #quartz-body[data-alloria-shell] {
+    grid-template: "shell" auto "grid-center" auto "grid-sidebar-right" auto "grid-footer" auto / minmax(0,1fr);
+  }
+  body[data-alloria-page^="catalog"] #quartz-root.page > #quartz-body[data-alloria-shell] {
+    grid-template: "shell" auto "grid-center" auto "grid-footer" auto / minmax(0,1fr);
+  }
+}
+#quartz-root.page > #quartz-body[data-alloria-shell] > main.center {
+  grid-area:grid-center; width:100%; min-width:0; max-width:none; padding:0; margin:0; box-sizing:border-box;
+}
+body[data-alloria-page^="catalog"] #quartz-root.page > #quartz-body[data-alloria-shell] main.center {
+  padding:0;
+}
+body[data-alloria-page^="catalog"] #quartz-root.page > #quartz-body[data-alloria-shell] > .right.sidebar { display:none !important; }
+#quartz-body[data-alloria-shell] .page-header { margin-top:.5rem; }
+#quartz-body[data-alloria-shell] .right.sidebar { padding-left:0; padding-right:0; min-width:0; }
+#quartz-body[data-alloria-shell] > .alloria-topbar {
+  grid-area:shell; position:sticky; top:0; z-index:20;
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  width:100%; box-sizing:border-box; min-width:0; min-height:58px; padding:5px 0;
+  background:var(--light); border-bottom:1px solid var(--atlas-border);
+}
+/* The sticky toolbar must not cover hash targets (including long-story chapters).
+   Use actual toolbar height when JS is available; native anchors keep a no-JS fallback. */
+html:has(#quartz-body[data-alloria-shell]) { scroll-padding-top:var(--alloria-shell-scroll-offset,74px); }
+#quartz-body[data-alloria-shell] main.center :is(h1,h2,h3,h4,h5,h6)[id] { scroll-margin-top:8px; }
+.alloria-topbar > .page-title {
+  order:1; margin:0; padding:0; border:0; min-width:0; flex:1 1 7rem;
+  font-size:clamp(1.35rem,2.5vw,1.9rem); white-space:nowrap; letter-spacing:-.03em;
+}
+.alloria-topbar > .flex-component {
+  order:2; flex:0 1 auto; align-items:center; min-width:0;
+}
+.alloria-topbar > .mobile-only, .alloria-topbar .explorer,
+.alloria-topbar .readermode, .alloria-topbar > .flex-component > div:has(.readermode) {
+  display:none !important;
+}
+.alloria-topbar .search-button { height:42px; min-width:44px; padding-right:.8rem; }
+.alloria-topbar .darkmode { width:42px; height:42px; }
+.alloria-topbar .darkmode svg { left:calc(50% - 10px); }
+.alloria-topbar .alloria-navigation { order:0; flex:none; width:auto; overflow:visible; position:relative; }
+.alloria-topbar .alloria-menu > summary, .alloria-menu-button, .alloria-menu-close {
+  border:1px solid var(--atlas-border); border-radius:8px; background:var(--atlas-panel); color:var(--dark);
+  cursor:pointer; padding:0 .7rem; display:flex; align-items:center; justify-content:center;
+  gap:.35rem; min-width:44px; min-height:44px; box-sizing:border-box;
+  font:700 .88rem var(--bodyFont,sans-serif);
+}
+.alloria-topbar .alloria-menu > summary { list-style:none; }
+.alloria-topbar .alloria-menu > summary::-webkit-details-marker { display:none; }
+.alloria-menu-button { font-size:1.55rem; }
+.alloria-menu-button[aria-expanded="true"] { background:var(--atlas-glow); }
+.alloria-topbar .alloria-menu > .alloria-nav-body {
+  position:absolute; top:calc(100% + 6px); inset-inline-start:0; z-index:21;
+  background:var(--light); width:min(320px,calc(100vw - 32px)); max-height:70vh;
+  overflow:auto; border:1px solid var(--atlas-border); border-radius:9px; padding:6px;
+  box-shadow:0 12px 25px rgba(0,0,0,.18);
+}
+.alloria-topbar [hidden], .alloria-menu-dialog:not([open]) { display:none !important; }
+.alloria-toolbar-slot { order:3; display:flex; align-items:center; gap:6px; flex:none; }
+.alloria-toolbar-slot:empty, .alloria-title-slot:empty { display:none; }
+.alloria-title-slot { display:inline-flex; align-items:center; gap:4px; vertical-align:middle; }
+.alloria-menu-dialog {
+  box-sizing:border-box; padding:0; margin:0; inset:0 auto 0 0;
+  border:0; border-inline-end:1px solid var(--atlas-border); border-radius:0 12px 12px 0;
+  width:min(330px,90vw); max-width:none; height:100vh; height:100dvh; max-height:none;
+  color:var(--dark); background:var(--light); box-shadow:12px 0 40px rgba(0,0,0,.28);
+  overflow:auto; overscroll-behavior:contain;
+}
+.alloria-menu-dialog::backdrop { background:rgba(7,14,12,.55); }
+.alloria-menu-dialog [data-alloria-menu-heading] {
+  margin:0; font-size:1.35rem; color:var(--dark); overflow-wrap:anywhere;
+}
+.alloria-dialog-header {
+  position:sticky; top:0; z-index:1; background:var(--light);
+  padding:10px 12px; border-bottom:1px solid var(--atlas-border);
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.alloria-menu-close { flex:none; font-size:1.4rem; }
+.alloria-menu-dialog .alloria-nav-body { padding:8px 12px 24px; }
+.alloria-menu-dialog .alloria-nav-heading { margin:6px 0 0; min-height:36px; display:flex; align-items:center; }
+.alloria-menu-dialog .alloria-nav-heading a { padding:7px 0; }
+.alloria-menu-dialog .alloria-nav-body a, .alloria-menu-dialog .alloria-subnav summary {
+  min-height:44px; box-sizing:border-box; overflow-wrap:anywhere;
+}
+.alloria-menu-dialog :is(button,a,summary):focus-visible {
+  outline:2px solid var(--secondary); outline-offset:2px;
+}
+html:has(.alloria-menu-dialog[open]) { overflow:hidden; }
+@media (max-width:480px) {
+  #quartz-root.page > #quartz-body[data-alloria-shell] { padding-inline:12px; }
+  #quartz-body[data-alloria-shell] > .alloria-topbar { gap:5px; }
+  .alloria-topbar > .page-title { flex-basis:5rem; }
+  .alloria-topbar .alloria-menu > summary span, .alloria-topbar .search-button p { display:none; }
+  .alloria-topbar .search-button { padding:0; justify-content:center; width:44px; }
+  .alloria-topbar .darkmode { width:44px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .alloria-menu-dialog[open] { animation:alloria-menu-enter .14s ease-out; }
+  @keyframes alloria-menu-enter { from { opacity:.5; transform:translateX(-12px); } to { opacity:1; transform:none; } }
+}
+
+/* Adaptive catalogue layouts keep the metadata and filter controls themselves untouched. */
+:root { --alloria-grid-requested:3; --alloria-grid-fit:1; }
+:root[data-alloria-grid-mode="list"] { --alloria-grid-requested:1; }
+:root[data-alloria-grid-mode="2"] { --alloria-grid-requested:2; }
+:root[data-alloria-grid-mode="3"] { --alloria-grid-requested:3; }
+:root[data-alloria-grid-mode="4"] { --alloria-grid-requested:4; }
+@media (min-width:560px) { :root { --alloria-grid-fit:2; } }
+@media (min-width:740px) { :root { --alloria-grid-fit:3; } }
+@media (min-width:1000px) { :root { --alloria-grid-fit:4; } }
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article
+:is(.markdown-preview-view > ul, .markdown-preview-view > .el-ul > ul,
+    [data-spell-list], [data-creature-list], .epic-mode-catalog ul.has-list-bullet) {
+  display:grid; grid-template-columns:repeat(min(var(--alloria-grid-fit),var(--alloria-grid-requested)),minmax(0,1fr));
+  gap:12px; align-items:stretch; list-style:none; padding-left:0;
+}
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article
+:is([data-spell-list],[data-creature-list],.epic-mode-catalog ul.has-list-bullet)>li {
+  min-width:0; max-width:100%; border:1px solid var(--atlas-border); border-radius:9px;
+  background:var(--atlas-panel); overflow-wrap:anywhere; margin:0; padding:.75rem .85rem;
+  min-height:56px; box-sizing:border-box;
+}
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article li[hidden] { display:none !important; }
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article li .list-bullet { display:none; }
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article
+:is(.markdown-preview-view > ul, .markdown-preview-view > .el-ul > ul)>li:not([data-alloria-card]) {
+  box-sizing:border-box; min-height:60px; padding:12px 14px;
+}
+.alloria-grid-picker {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.45rem;
+  font-size:.8rem; color:var(--darkgray); margin:.6rem 0;
+}
+.alloria-grid-picker select {
+  font:inherit; border:1px solid var(--atlas-border); border-radius:7px; color:var(--dark);
+  background:var(--light); min-height:42px; padding:0 .6rem;
+}
+.alloria-toolbar .alloria-grid-picker { margin:0; }
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article li[data-alloria-card] {
+  --alloria-card-art:radial-gradient(ellipse at 86% 28%,rgba(190,164,103,.38),transparent 59%);
+  min-height:84px; padding:0; position:relative; overflow:hidden; isolation:isolate;
+  border:1px solid rgba(125,151,131,.48); border-radius:10px;
+  background-color:#253b34;
+  --alloria-card-vignette:radial-gradient(ellipse at 68% 50%,rgba(8,21,19,0) 38%,rgba(8,21,19,.32) 100%);
+  --alloria-card-overlay:linear-gradient(90deg,rgba(8,18,16,.50) 0%,rgba(8,18,16,.34) 24%,rgba(8,18,16,.18) 40%,rgba(8,18,16,.035) 64%,rgba(8,18,16,.02) 100%);
+  background-image:var(--alloria-card-art);
+  background-size:200% auto; background-position:left center; background-repeat:no-repeat;
+}
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article li[data-alloria-card]::before {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background-image:var(--alloria-card-vignette),var(--alloria-card-overlay);
+}
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article .alloria-card-picture {
+  position:absolute; top:50%; transform:translateY(-50%); inset-inline-end:0;
+  width:auto; height:auto; max-width:100%; max-height:100%;
+  margin:0; border:0; border-radius:0; z-index:0; pointer-events:none;
+  object-fit:contain; object-position:right center; content-visibility:visible;
+  /* Fit the entire panoramic illustration; if the card is unusually wide or
+     narrow, left ambient texture fills the remaining area without cutting faces.
+     Feather around the illustration's actual edges, rather than zooming it. */
+  mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 100%),
+              linear-gradient(0deg,transparent 0%,#000 7%,#000 93%,transparent 100%);
+  mask-composite:intersect;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 100%),
+                      linear-gradient(0deg,transparent 0%,#000 7%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;
+}
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article li[data-alloria-card] > a {
+  display:flex; align-items:center; box-sizing:border-box; position:relative; z-index:2; min-height:84px;
+  height:100%; padding:12px 16px; padding-inline-end:max(24%,35px);
+  max-width:100%; color:#fff9ea; font-size:clamp(.95rem,1.3vw,1.08rem); line-height:1.28; text-wrap:balance;
+  text-shadow:0 1px 3px #0e201a; background:none;
+}
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article .alloria-card-label {
+  display:block; min-width:0; max-width:100%; overflow-wrap:anywhere; color:#fff9ea;
+  /* Small feathered patch only under letters; leave the rest of the original
+     art visible instead of masking most of a tile. */
+  padding:4px 5px; border-radius:3px; background:rgba(8,20,17,.64);
+  box-shadow:0 0 5px 3px rgba(8,20,17,.45),0 0 9px 5px rgba(8,20,17,.20);
+}
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article li[data-alloria-card] > a:focus-visible {
+  outline:3px solid #f6db98; outline-offset:-4px;
+}
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article li[data-alloria-card]:hover { border-color:#c49b58; }
+body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] .alloria-card-description[hidden] { display:none !important; }
+@media (max-width:480px) {
+  body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article li[data-alloria-card],
+  body[data-alloria-page^="catalog"] #quartz-body[data-alloria-shell] main article li[data-alloria-card] > a { min-height:74px; }
+}
+
+/* A neutral navigation compass, never a coat of arms or a replacement for
+ * the established site name. Empty generated content is decorative. */
+.alloria-topbar > .page-title a::before {
+  content:""; display:inline-block; width:.66em; height:.66em;
+  margin-inline-end:.36em; vertical-align:.05em; box-sizing:border-box;
+  color:var(--secondary); border:1.5px solid currentColor; border-radius:50%;
+  background:linear-gradient(135deg,transparent 34%,currentColor 35% 48%,transparent 49% 51%,currentColor 52% 65%,transparent 66%) center/69% 69% no-repeat;
+}
+@media(max-width:480px) {
+  /* Do not split the familiar two-word brand just to make space for the
+   * compass. Keep icon-only controls readable by assistive technology. */
+  .alloria-topbar > .page-title {
+    flex:1 1 auto; min-width:max-content; font-size:clamp(1.05rem,4.4vw,1.25rem);
+  }
+  .alloria-topbar > .page-title a {white-space:nowrap;overflow-wrap:normal;word-break:normal}
+  .alloria-topbar > .page-title a::before {width:.6em;height:.6em;margin-inline-end:.27em}
+}
+@media(max-width:420px) {
+  .alloria-topbar [data-personal-open] {min-height:44px;min-width:44px;padding:.3rem}
+  .alloria-topbar [data-personal-open] > span {display:none}
+}
+
+/* The standalone tools keep their own palettes and theme buttons. */
+body:has(> [data-alloria-tool]) {
+  --light:var(--ws-bg,var(--bg)); --dark:var(--ws-ink,var(--ink,var(--text)));
+  --atlas-panel:var(--ws-panel,var(--panel)); --atlas-border:var(--ws-border,var(--line));
+  --secondary:var(--ws-accent,var(--accent)); --atlas-glow:color-mix(in srgb,var(--secondary) 13%,transparent);
+}
+body > header.alloria-topbar[data-alloria-tool] {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-height:58px;
+  padding:6px clamp(12px,3vw,40px); background:var(--light); color:var(--dark);
+  border-bottom:1px solid var(--atlas-border); box-sizing:border-box;
+}
+[data-alloria-tool] > nav.alloria-navigation {
+  display:flex; margin:0; width:auto; padding:0; overflow:visible; flex:none;
+}
+[data-alloria-tool] > :is(.brand,.workshop-brand) {
+  font:700 clamp(1.35rem,2.5vw,1.9rem) Georgia,serif; color:var(--dark);
+  letter-spacing:-.03em; text-decoration:none; margin:0 auto 0 0;
+}
+[data-alloria-tool] > button {min-height:44px; min-width:44px}
+body:has(> [data-alloria-tool]) .alloria-nav-body {display:flex; flex-direction:column; gap:2px}
+body:has(> [data-alloria-tool]) .alloria-nav-body :is(summary,a) {
+  display:flex; align-items:center; padding:8px 11px; color:var(--dark); border-radius:6px;
+  font:500 .9rem/1.35 system-ui,sans-serif; text-decoration:none; cursor:pointer;
+}
+body:has(> [data-alloria-tool]) .alloria-nav-body :is(summary,a):hover,
+body:has(> [data-alloria-tool]) .alloria-nav-body .is-current {background:var(--atlas-glow)}
+body:has(> [data-alloria-tool]) .alloria-subnav > div {margin-left:10px; border-left:1px solid var(--atlas-border)}
+body:has(> [data-alloria-tool]) .alloria-subnav > summary::after {content:"+"; margin-left:auto}
+body:has(> [data-alloria-tool]) .alloria-subnav[open] > summary::after {content:"−"}
+.alloria-nav-body .alloria-section > summary.alloria-nav-heading {
+  font-weight:700; color:var(--dark); text-transform:none; letter-spacing:normal;
+  margin:0; min-height:44px; padding:8px 11px; font-size:1rem;
+}
+@media print {body > header.alloria-topbar[data-alloria-tool] {display:none}}

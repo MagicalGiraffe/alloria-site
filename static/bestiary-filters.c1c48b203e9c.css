@@ -1,0 +1,174 @@
+/* Bestiary catalogue: responsive filters and readable results. */
+.bestiary-catalog {
+  margin: 1.4rem 0 2rem;
+}
+.bestiary-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.8rem;
+  align-items: end;
+  margin: 1.25rem 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--light) 88%, var(--lightgray));
+}
+.bestiary-filter-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  min-width: 0;
+  color: var(--darkgray);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.bestiary-filter-grid input,
+.bestiary-filter-grid select,
+.bestiary-filter-grid button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.58rem 0.7rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 0.55rem;
+  background: var(--light);
+  color: var(--dark);
+  font: inherit;
+  font-weight: 400;
+}
+.bestiary-filter-grid input:focus,
+.bestiary-filter-grid select:focus,
+.bestiary-filter-grid button:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+.bestiary-filter-grid button {
+  cursor: pointer;
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: var(--light);
+  font-weight: 600;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+.bestiary-filter-grid button:hover { filter: brightness(1.08); }
+.bestiary-filter-grid button:active { transform: translateY(1px); }
+[data-creature-count] {
+  margin: 0.8rem 0;
+  color: var(--darkgray);
+  font-size: 0.9rem;
+}
+[data-creature-list] {
+  padding-left: 1.4rem;
+}
+[data-creature-list] li {
+  margin: 0;
+  padding: 0.62rem 0.25rem;
+  border-bottom: 1px solid var(--lightgray);
+  line-height: 1.55;
+}
+[data-creature-list] li::marker { color: var(--tertiary); }
+[data-creature-list] li a { font-weight: 650; }
+[data-creature-list] li span {
+  display: inline-block;
+  margin-left: 0.35rem;
+  color: var(--darkgray);
+  font-size: 0.86em;
+}
+[data-creature-list] li[hidden],
+[data-creature-empty][hidden] { display: none; }
+[data-creature-empty] {
+  padding: 1rem;
+  border: 1px dashed var(--lightgray);
+  border-radius: 0.6rem;
+  color: var(--darkgray);
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .bestiary-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.8rem;
+  }
+  [data-creature-list] { padding-left: 1.15rem; }
+  [data-creature-list] li { padding: 0.7rem 0.15rem; }
+  [data-creature-list] li span {
+    display: block;
+    margin: 0.15rem 0 0;
+  }
+}
+body[data-slug="рулбук/bestiary"] .page-listing { display: none; }
+
+/* Hide fields with no known options and keep references out of statblock counts. */
+.bestiary-filter-grid label[hidden],
+[data-creature-reference-section][hidden],
+[data-creature-reference][hidden] { display: none !important; }
+[data-creature-reference-count] { font-size: .9rem; color: var(--darkgray); }
+
+/* Large catalogue: lightweight paginated display and optional full-text mode. */
+.bestiary-fulltext {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .8rem;
+  margin: .5rem 0 1rem;
+  color: var(--darkgray);
+  font-size: .86rem;
+}
+/* Quartz's task-list checkbox has a negative left margin and a custom
+   checkmark. This standalone form control is not a Markdown task list. */
+.bestiary-fulltext label {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
+.bestiary-fulltext input[type=checkbox],
+.bestiary-fulltext input[type=checkbox]:checked {
+  box-sizing: border-box;
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  transform: none;
+  position: static;
+  -webkit-appearance: checkbox;
+  appearance: auto;
+  border: revert;
+  border-radius: revert;
+  background: revert;
+  accent-color: var(--secondary);
+  cursor: pointer;
+}
+.bestiary-fulltext input[type=checkbox]:checked::after {
+  content: none;
+  display: none;
+}
+.bestiary-fulltext button, .bestiary-pager button, .bestiary-pager select {
+  min-height: 2.5rem;
+  min-width: 0;
+  padding: .3rem .6rem;
+  color: var(--dark);
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: .45rem;
+  font: inherit;
+}
+.bestiary-fulltext button, .bestiary-pager button { cursor: pointer; }
+.bestiary-pager button:disabled { opacity: .48; cursor: default; }
+.bestiary-pager :is(button,select):focus-visible, .bestiary-fulltext :is(button,input):focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+.bestiary-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .75rem 0;
+  font-size: .86rem;
+}
+.bestiary-pager label { display: inline-flex; align-items: center; gap: .25rem; }
+.bestiary-pager[hidden], .bestiary-fulltext[hidden], .bestiary-fulltext button[hidden] { display: none !important; }

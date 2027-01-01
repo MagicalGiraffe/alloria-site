@@ -5,24 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Листы персонажей — Alloria</title>
+<title>Мои персонажи — ДиД пати</title>
 <meta name="description" content="Локальный интерактивный лист персонажа D&D">
-<link rel="stylesheet" href="../static/character-sheet.1b0cebd49627.css">
-<script src="../static/character-model.b38111ad5acc.js" defer></script>
-<script src="../static/character-sheet.6b01fffa10eb.js" defer></script>
-</head>
-<body data-spell-catalog="../static/character-spells.4529f93fadcb.json">
-<header class="site-header no-print">
-  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>ALLORIA</span></a>
-  <nav aria-label="Разделы сайта"><a href="../index.html">Главная</a><a href="../%D1%8D%D0%BD%D1%86%D0%B8%D0%BA%D0%BB%D0%BE%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F-%D0%BC%D0%B8%D1%80%D0%B0.html">Энциклопедия</a><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/index.html">Справочники</a><a href="./" aria-current="page">Листы персонажей</a></nav>
+<link rel="stylesheet" href="../static/character-sheet.f56f1165dad7.css">
+<script src="../static/character-harvest-model.28cdd988e193.js" defer></script>
+<script src="../static/character-model.ba8b2942a381.js" defer></script>
+<script src="../static/character-layout.0275fe121a68.js" defer></script>
+<script src="../static/character-actions.c2d77b228e5a.js" defer></script>
+<script src="../static/character-alchemy-model.1552b24bdcbc.js" defer></script>
+<script src="../static/character-alchemy.5a1f7adde0fd.js" defer></script>
+<script src="../static/character-harvest.2d33978938e7.js" defer></script>
+<link rel="stylesheet" href="../static/monster-rolls.56c312c8f6e7.css">
+<script src="../static/monster-rolls.c47bdd7e82a1.js" defer></script>
+<script src="../static/character-sheet.d062d52c21fd.js" defer></script>
+<link rel="stylesheet" href="../static/alloria-navigation.688836336757.css"><script src="../static/alloria-navigation.7826d29b3106.js" defer></script></head>
+<body data-spell-catalog="../static/character-spells.9151391e8fb0.json" data-feature-catalog="../static/character-features.2ea343a7ed66.json" data-alchemy-catalog="../static/character-alchemy-catalog.e3488e14beac.json" data-harvest-catalog="../static/character-harvest-catalog.763cd91b1e4d.json">
+<header class="alloria-topbar site-header no-print" data-alloria-tool><nav class="alloria-navigation" data-alloria-navigation="true" aria-label="Основная навигация"><button class="alloria-menu-button" type="button" aria-label="Открыть разделы сайта" aria-haspopup="dialog" aria-controls="alloria-menu-dialog" aria-expanded="false" data-alloria-menu-toggle hidden><span aria-hidden="true">☰</span></button><details class="alloria-menu"><summary aria-label="Разделы сайта">☰ <span>Разделы</span></summary><div class="alloria-nav-body"><a href="../index.html" data-no-spa>Главная</a><a href="index.html" aria-current="page" class="is-current" data-no-spa>Мои персонажи</a><details class="alloria-subnav alloria-section" name="alloria-main-sections"><summary class="alloria-nav-heading">Энциклопедия</summary><div><a href="../%D1%8D%D0%BD%D1%86%D0%B8%D0%BA%D0%BB%D0%BE%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F-%D0%BC%D0%B8%D1%80%D0%B0.html" data-no-spa>Энциклопедия мира</a><details class="alloria-subnav"><summary>География</summary><div><a href="../02_%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D0%B8/index.html" data-no-spa>Вся география</a><a href="../02_%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D0%B8/continents.html" data-no-spa>Континенты</a><a href="../02_%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D0%B8/islands.html" data-no-spa>Острова и архипелаги</a><a href="../02_%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D0%B8/countries.html" data-no-spa>Государства и территории</a><a href="../02_%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D0%B8/cities.html" data-no-spa>Города</a><a href="../02_%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D0%B8/settlements.html" data-no-spa>Другие поселения</a><a href="../02_%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D0%B8/nature.html" data-no-spa>Природные области</a><a href="../02_%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D0%B8/landmarks.html" data-no-spa>Достопримечательности</a><a href="../08_%D0%BC%D0%B8%D1%80%D1%8B-%D0%B8-%D0%BF%D0%BB%D0%B0%D0%BD%D1%8B/index.html" data-no-spa>Планы существования</a><a href="../02_%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D0%B8/other.html" data-no-spa>Другие места</a></div></details><a href="../01_%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6%D0%B8/index.html" data-no-spa>Персонажи</a><a href="../03_%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8/index.html" data-no-spa>Организации</a><a href="../04_%D0%B1%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B0/index.html" data-no-spa>Божества</a><a href="../05_%D1%81%D1%83%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%B0/index.html" data-no-spa>Существа</a><a href="../08_%D0%BC%D0%B8%D1%80%D1%8B-%D0%B8-%D0%BF%D0%BB%D0%B0%D0%BD%D1%8B/index.html" data-no-spa>Миры и планы</a><a href="../09_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F/index.html" data-no-spa>История</a><a href="../10_%D0%BB%D0%BE%D1%80-%D0%B8-%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B8/index.html" data-no-spa>Лор и справочники</a></div></details><details class="alloria-subnav alloria-section" name="alloria-main-sections"><summary class="alloria-nav-heading">Рулбук</summary><div><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/index.html" data-no-spa>Все игровые справочники</a><details class="alloria-subnav"><summary>Классы и подклассы</summary><div><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/classes.html" data-no-spa>Все классы</a><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/classes-homebrew.html" data-no-spa>Homebrew</a></div></details><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/%D0%B7%D0%B0%D0%BA%D0%BB%D0%B8%D0%BD%D0%B0%D0%BD%D0%B8%D1%8F/index.html" data-no-spa>Заклинания</a><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/races.html" data-no-spa>Расы и происхождения</a><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/feats.html" data-no-spa>Черты</a><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/backgrounds.html" data-no-spa>Предыстории</a><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/items.html" data-no-spa>Предметы и снаряжение</a><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/bestiary.html" data-no-spa>Бестиарий</a><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/rules.html" data-no-spa>Дополнительные правила</a><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/settings.html" data-no-spa>Сеттинги и приключения</a><a href="../%D1%80%D1%83%D0%BB%D0%B1%D1%83%D0%BA/other.html" data-no-spa>Прочие игровые материалы</a></div></details><a href="../workshop/index.html" data-no-spa>Мастерская</a><a href="../%D0%BA%D0%B0%D0%BB%D0%B5%D0%BD%D0%B4%D0%B0%D1%80%D1%8C.html" data-no-spa>Календарь</a><a href="../index.html?bookmarks" data-menu-bookmarks data-no-spa hidden>Закладки</a></div></details></nav>
+  <a class="brand" href="../index.html">ДиД пати</a>
+  
   <button id="theme" type="button" class="quiet" title="Переключить тему">Светлая тема</button>
 </header>
 <main id="app">
   <div class="loading" role="status">Загрузка локальных листов…</div>
   <noscript>Для редактирования листа включите JavaScript. Никакие данные не отправляются на сервер.</noscript>
 </main>
+<dialog id="character-search" aria-labelledby="character-search-title"></dialog>
 <dialog id="modal"><div id="modal-body"></div></dialog>
 <dialog id="spell-detail"><div class="modal-head"><h2></h2><button type="button" data-detail-close>Закрыть ×</button></div><div class="spell-detail-body"></div></dialog>
+<div id="roll-toasts" class="roll-toasts" role="status" aria-live="polite" aria-relevant="additions"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input id="import-file" type="file" accept=".json,application/json" hidden>
 <input id="portrait-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>

@@ -22,7 +22,7 @@ body { background:var(--light); }
 }
 .alloria-nav-body a:hover, .alloria-subnav summary:hover { background:var(--atlas-glow); color:var(--dark); }
 .alloria-nav-body a.is-current { color:var(--secondary); background:var(--atlas-glow); font-weight:700; box-shadow:inset 3px 0 var(--atlas-accent); }
-.alloria-nav-heading { font-size:.72rem; color:var(--gray); font-weight:800; letter-spacing:.075em; text-transform:uppercase; margin:17px 0 4px; padding-left:11px; }
+.alloria-nav-heading { font-size:.78rem; color:var(--gray); font-weight:800; letter-spacing:.045em; text-transform:uppercase; margin:17px 0 4px; padding-left:11px; }
 .alloria-nav-heading a { padding:0; font-size:inherit; color:inherit; font-weight:inherit; }
 .alloria-subnav summary { cursor:pointer; display:flex; align-items:center; justify-content:space-between; }
 .alloria-subnav summary::after { content:"+"; color:var(--secondary); font-size:1.1rem; }
@@ -111,3 +111,80 @@ body[data-alloria-page^="catalog"] main article .markdown-preview-view > .el-ul 
 
 /* Browser-local author materials, never part of the public catalogue dataset. */
 .workshop-personal-catalog{border:1px solid var(--lightgray);padding:1rem;border-radius:6px;margin:1.5rem 0}.workshop-personal-catalog h2{margin-top:0}.workshop-personal-catalog p{font-size:.9em}.workshop-personal-catalog a{overflow-wrap:anywhere}
+
+/* Tablet/phone Quartz puts the right sidebar after the entire story.
+   Offer real chapter anchors near the top; never obscure the text as it scrolls. */
+.history-chapters { display:none; }
+@media screen and (max-width:1199.98px) {
+  .history-chapters {
+    display:block; min-width:0; margin:.5rem 0 1.25rem;
+    color:var(--dark); border:1px solid var(--atlas-border); border-radius:8px;
+    background:var(--atlas-panel); overflow-wrap:anywhere;
+  }
+  .history-chapters summary { cursor:pointer; padding:.65rem .85rem; min-height:44px; box-sizing:border-box; }
+  #quartz-body main.center article .history-chapters details { margin:0; border:0; padding:0; }
+  .history-chapters > details > summary { font-weight:700; }
+  .history-chapters summary::marker { color:var(--secondary); }
+  .history-chapters ul { margin:0; padding:0; list-style:none; }
+  .history-chapter-sections > li { border-top:1px solid var(--atlas-border); }
+  .history-chapters a { display:flex; align-items:center; box-sizing:border-box; min-height:44px; padding:.35rem .85rem; }
+  .history-chapters .history-chapter-links {
+    max-height: min(45vh,25rem); overflow-y:auto; overscroll-behavior-y:contain;
+    margin:0 .5rem .5rem; padding:.15rem .4rem; border-inline-start:2px solid var(--atlas-border);
+  }
+  .history-chapter-links li + li { border-top:1px solid var(--atlas-border); }
+  .page:has(.history-chapters) .right.sidebar [data-quartz-plugin="table-of-contents"] { display:none; }
+}
+
+@media screen and (max-width:800px) {
+  /* With scripts disabled the site menu starts open. Its sticky sidebar used
+     to cover the chapter links/reading target on nearly the whole phone. */
+  .page:has(.history-chapters) #quartz-body .left.sidebar { position:static; }
+}
+
+/* Article illustrations use local files and ordinary links, including without JavaScript. */
+.reader-gallery{margin-block:2rem 1rem;min-width:0}
+.reader-gallery-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.15rem;align-items:start}
+.reader-gallery-items figure,.reader-chapter-art{margin:0;min-width:0;max-width:100%}
+.reader-chapter-art{margin:1.5rem auto;max-width:min(100%,52rem)}
+.reader-gallery figure a,.reader-chapter-art a{display:block;width:fit-content;max-width:100%;margin-inline:auto}
+.reader-gallery img,.reader-chapter-art img{height:auto;max-width:100%;display:block;border-radius:.5rem;margin:0 auto}
+.reader-gallery .reader-portrait img{width:min(100%,22.5rem)}
+.reader-gallery figcaption,.reader-chapter-art figcaption{font-size:.875em;line-height:1.45;overflow-wrap:anywhere;margin:.45rem auto 0;text-align:center}
+.reader-gallery a:focus-visible,.reader-chapter-art a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.reader-gallery figcaption small,.reader-chapter-art figcaption small{font-size:.9em;color:var(--darkgray,inherit)}
+
+/* Keep long narrative lines comfortable, without narrowing illustrations,
+ * tables, rules, or the navigable encyclopedia catalogues. */
+body:is([data-slug="09_история/heirs-of-fekkins-history"],[data-slug^="01_персонажи/"]:not([data-alloria-page])) #quartz-body main.center article :is(.markdown-preview-view > p,.markdown-preview-view > .el-p > p) {
+  max-width:70ch;
+}
+
+/* Captions are reading text, not navigation labels. Retain the complete
+ * editorial caveat, but give it its own line and readable alignment. */
+.reader-gallery figcaption,.reader-chapter-art figcaption {
+  max-width:70ch; text-align:start; line-height:1.55; margin-top:.65rem;
+}
+.reader-gallery figcaption small,.reader-chapter-art figcaption small {
+  display:block; font-size:.95em; color:var(--darkgray); margin-top:.28rem;
+}
+.reader-gallery-variant {
+  display:block; font-size:.88em; font-weight:700; color:var(--darkgray); margin:0 0 .25rem;
+}
+/* Only a source-labelled primary/earlier pair differs in size; two actual
+ * forms of a person or location retain their equal gallery columns. */
+.reader-gallery-items:has(> figure[data-gallery-role="primary"]):has(> figure[data-gallery-role="earlier"]) {
+  max-width:49.15rem; /* 28rem + 20rem + the existing 1.15rem gap */
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+}
+.reader-gallery-items > figure[data-gallery-role="primary"] {max-width:28rem}
+.reader-gallery-items > figure[data-gallery-role="earlier"] {max-width:20rem}
+@media (max-width:600px) {
+  .reader-gallery-items:has(> figure[data-gallery-role="primary"]):has(> figure[data-gallery-role="earlier"]) {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .reader-gallery-items > figure[data-gallery-role="earlier"] {width:min(100%,17rem); margin-inline:auto}
+}
+/* Align the caption with its image even if a portrait is intentionally
+ * narrower than the available article canvas. */
+.reader-gallery .reader-portrait figcaption {max-width:22.5rem}

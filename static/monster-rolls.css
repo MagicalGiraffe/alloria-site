@@ -1,0 +1,37 @@
+/* Compact, progressively enhanced Alloria statblock rolls. */
+.mr-roll {font:inherit;font-weight:600;line-height:1.35;color:var(--secondary,currentColor);background:transparent;border:0;border-bottom:1px dotted currentColor;border-radius:.2em;cursor:pointer;padding:.12em .18em;min-block-size:24px;touch-action:manipulation;}
+.mr-roll:hover,.mr-roll:focus-visible {background:var(--highlight,rgba(100,135,150,.15));}
+.mr-roll:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+.mr-result {font:inherit;font-weight:bold;color:var(--tertiary,currentColor);white-space:nowrap;overflow-wrap:normal;}
+:root:not([saved-theme=dark]) .mr-result {color:var(--secondary,currentColor);}
+table.mr-abilities {table-layout:fixed;width:100%;margin-inline:0;}
+.mr-abilities th,.mr-abilities td,.mr-old-scores>span {text-align:center;vertical-align:middle;}
+.mr-abilities td .mr-roll,.mr-old-scores .mr-roll {min-height:44px;}
+.mr-old-labels {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.mr-old-scores {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem;}
+.mr-old-scores>span {display:grid;justify-items:center;align-content:start;}
+@media (max-width:640px) {
+  table.mr-abilities, .mr-abilities tbody {display:block;max-width:100%;}
+  .mr-abilities thead,.mr-abilities tr:has(th) {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;}
+  .mr-abilities tr:has(td),.mr-old-scores {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+  .mr-abilities td {display:flex;flex-flow:column;align-items:center;justify-content:start;padding:.25rem;min-width:0;}
+  .mr-abilities td::before {content:attr(data-mr-abbr);font-size:.86em;font-weight:600;}
+}
+.mr-detail-toggle {font:inherit;color:inherit;background:transparent;border:0;border-radius:.2em;padding:0 .1em;cursor:pointer;min-height:24px;}
+.mr-detail-toggle:focus-visible {outline:2px solid currentColor;}
+.mr-calculation:not([hidden]) {white-space:normal;font-size:.86em;font-weight:400;overflow-wrap:anywhere;}
+@media print {.mr-result {display:none;} .mr-roll {border:0;color:inherit;padding:0;}}
+
+/* One compact, local set of controls per creature; no additional line actions. */
+.mr-controls {display:flex;flex-flow:row wrap;align-items:center;gap:.3em .6em;margin:.4rem 0;max-inline-size:100%;font-size:.875rem;}
+.mr-controls label {display:inline-flex;align-items:center;gap:.25rem;font-weight:600;}
+.mr-controls select,.mr-controls button {font:inherit;color:inherit;background:var(--light,Canvas);border:1px solid var(--gray,GrayText);border-radius:.4em;min-block-size:32px;max-inline-size:100%;padding:.22rem .45rem;cursor:pointer;touch-action:manipulation;}
+.mr-controls [hidden] {display:none;}
+.mr-controls [aria-pressed=true],.mr-roll[data-mr-armed] {outline:2px solid currentColor;outline-offset:1px;}
+.mr-controls :focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+@media (pointer:coarse) {.mr-controls select,.mr-controls button {min-block-size:44px;}}
+@media print {.mr-controls {display:none;}}
+/* A calculated spell can include a long written modifier or many dice. */
+:is([data-spell-roll-card], .spell-detail-body, [data-spell-prose], .workshop-card) .mr-calculation {white-space:normal;overflow-wrap:anywhere}
+.spell-detail-body {overflow-x:auto}
+.spell-detail-body .mr-roll, [data-spell-prose] .mr-roll {width:auto;max-width:100%;white-space:normal}
